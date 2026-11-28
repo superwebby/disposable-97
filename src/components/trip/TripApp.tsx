@@ -29,6 +29,7 @@ import {
   nightRuns,
   nightScript,
   plateLine,
+  publicUrl,
   resorts,
   seats,
   type Contact,
@@ -144,7 +145,7 @@ function Spread({
   return (
     <div className="lg:grid lg:grid-cols-2">
       <div className="relative h-72 sm:h-96 lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)]">
-        <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={publicUrl(src)} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-paper to-transparent lg:hidden" />
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 bg-linear-to-l from-paper to-transparent lg:block" />
       </div>
@@ -242,7 +243,7 @@ function Cover() {
   return (
     <section className="relative min-h-screen min-h-dvh">
       <img
-        src="/art/highway.jpg"
+        src={publicUrl("/art/highway.jpg")}
         alt="A tired wagon driving a two-lane highway toward a snowed-in range"
         className="absolute inset-0 h-full w-full object-cover"
       />
@@ -302,7 +303,7 @@ function Classifieds() {
                   aria-pressed={on}
                 >
                   <img
-                    src={car.image}
+                    src={publicUrl(car.image)}
                     alt={`${car.year} ${car.name}`}
                     className={cx(
                       "h-20 w-28 shrink-0 rounded-lg object-cover",
@@ -521,7 +522,7 @@ function Swap() {
                   className="flex w-full gap-3 py-3 text-left"
                 >
                   <img
-                    src={option.image}
+                    src={publicUrl(option.image)}
                     alt=""
                     className={cx(
                       "h-16 w-24 shrink-0 rounded-lg object-cover",
@@ -887,7 +888,7 @@ function Machines() {
                 className="flex w-full items-center gap-3 py-3 text-left"
               >
                 <img
-                  src={machine.image}
+                  src={publicUrl(machine.image)}
                   alt=""
                   className="h-16 w-24 shrink-0 rounded-lg object-cover"
                 />

@@ -696,6 +696,12 @@ export function disguiseById(id: string | null) {
   return disguises.find((item) => item.id === id) ?? null;
 }
 
+export function publicUrl(path: string) {
+  if (!path.startsWith("/")) return path;
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}${path.slice(1)}`;
+}
+
 export function carById(id: string | null) {
   return cars.find((car) => car.id === id) ?? null;
 }
